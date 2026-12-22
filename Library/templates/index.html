@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weatherly</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="weather-app">
+
+        <header class="header">
+            <div class="logo">Weatherly<span>.</span></div>
+            <p>Weather Dashboard</p>
+        </header>
+
+        <section class="search-section">
+            <h1>Weather Forecast</h1>
+            <p>Find out what's happening outside.</p>
+
+            <form class="search-box" method="POST">
+                <input
+                    type="text"
+                    name="city"
+                    placeholder="Enter city name..."
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+        {% if error %}
+            <div class="error-message">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        {% if weather %}
+
+        <section class="weather-card">
+
+            <div class="location">
+                <div>
+                    <h2>{{ weather.city }}</h2>
+                    <p>{{ weather.country }}</p>
+                </div>
+
+                <span class="weather-icon">🌤️</span>
+            </div>
+
+            <div class="temperature">
+                <h3>{{ weather.temperature }}°</h3>
+                <p>Current Temperature</p>
+            </div>
+
+            <div class="weather-details">
+
+                <div class="detail">
+                    <span>💧</span>
+                    <div>
+                        <p>Humidity</p>
+                        <strong>{{ weather.humidity }}%</strong>
+                    </div>
+                </div>
+
+                <div class="detail">
+                    <span>💨</span>
+                    <div>
+                        <p>Wind Speed</p>
+                        <strong>{{ weather.wind }} km/h</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+<footer>
+    <p>Weather data powered by Open-Meteo</p>
+    <p class="credit">Crafted with care by Athena.</p>
+</footer>
+
+    </main>
+
+</body>
+</html>
